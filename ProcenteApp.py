@@ -21,6 +21,12 @@ def vraag_getal(vraag):
             print("Voer een geldig getal in.")
 
 
+def getal(waarde):
+    """Toon een getal zonder overbodige nullen, tot 10 decimalen nauwkeurig."""
+    tekst = f"{waarde:.10f}".rstrip("0").rstrip(".")
+    return "0" if tekst == "-0" else tekst
+
+
 def toon(vraag, antwoord, berekening):
     print(f"De vraag is: {vraag}")
     print(f"Het antwoord is: {antwoord}")
@@ -31,8 +37,8 @@ def percentage_van():
     x = vraag_getal("Wat is x (% getal)? ")
     y = vraag_getal("Wat is y (basis)? ")
     antwoord = x / 100 * y
-    toon(f"hoeveel is {x:g}% van {y:g}?", f"{antwoord:.2f}",
-         f"{x:g}% = {x / 100:g} en {x / 100:g} x {y:g} = {antwoord:.2f}")
+    toon(f"hoeveel is {getal(x)}% van {getal(y)}?", f"{antwoord:.2f}",
+         f"{getal(x)}% = {getal(x / 100)} en {getal(x / 100)} x {getal(y)} = {antwoord:.2f}")
 
 
 def hoeveel_procent():
@@ -42,8 +48,8 @@ def hoeveel_procent():
         print("Let op: je kunt niet delen door 0.")
         return
     antwoord = x / y * 100
-    toon(f"hoeveel % is {x:g} van {y:g}?", f"{antwoord:.2f}%",
-         f"{x:g} : {y:g} = {x / y:.4f}; {x / y:.4f} x 100 = {antwoord:.2f}%")
+    toon(f"hoeveel % is {getal(x)} van {getal(y)}?", f"{antwoord:.2f}%",
+         f"{getal(x)} : {getal(y)} = {x / y:.4f}; {x / y:.4f} x 100 = {antwoord:.2f}%")
 
 
 def nieuwe_waarde(toename):
@@ -52,8 +58,8 @@ def nieuwe_waarde(toename):
     procent = vraag_getal(f"Met hoeveel % neemt het {woord}? ")
     factor = 1 + richting * procent / 100
     antwoord = basis * factor
-    toon(f"{basis:g} neemt {woord} met {procent:g}%; hoeveel is het nu?", f"{antwoord:.2f}",
-         f"1 {teken} {procent / 100:g} = {factor:g}; {factor:g} x {basis:g} = {antwoord:.2f}")
+    toon(f"{getal(basis)} neemt {woord} met {getal(procent)}%; hoeveel is het nu?", f"{antwoord:.2f}",
+         f"1 {teken} {getal(procent / 100)} = {getal(factor)}; {getal(factor)} x {getal(basis)} = {antwoord:.2f}")
 
 
 def verandering(toename):
@@ -67,8 +73,8 @@ def verandering(toename):
         woord, procent, som = "toename", (factor - 1) * 100, f"({factor:.4f} - 1)"
     else:
         woord, procent, som = "afname", (1 - factor) * 100, f"(1 - {factor:.4f})"
-    toon(f"van {oud:g} naar {nieuw:g}, hoeveel % {woord}?", f"{procent:.2f}%",
-         f"{nieuw:g} : {oud:g} = {factor:.4f}; {som} x 100 = {procent:.2f}%")
+    toon(f"van {getal(oud)} naar {getal(nieuw)}, hoeveel % {woord}?", f"{procent:.2f}%",
+         f"{getal(nieuw)} : {getal(oud)} = {factor:.4f}; {som} x 100 = {procent:.2f}%")
 
 
 def oude_waarde(toename):
@@ -80,8 +86,8 @@ def oude_waarde(toename):
         print("Let op: na een afname van 100% is de oude waarde niet te berekenen.")
         return
     oud = nieuw / factor
-    toon(f"nieuw = {nieuw:g} na {woord}name van {procent:g}%; wat was oud?", f"{oud:.2f}",
-         f"oud = nieuw / (1 {teken} {procent / 100:g}) = {nieuw:g} / {factor:g} = {oud:.2f}")
+    toon(f"nieuw = {getal(nieuw)} na {woord}name van {getal(procent)}%; wat was oud?", f"{oud:.2f}",
+         f"oud = nieuw / (1 {teken} {getal(procent / 100)}) = {getal(nieuw)} / {getal(factor)} = {oud:.2f}")
 
 
 OPTIES = {
