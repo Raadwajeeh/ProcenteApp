@@ -1,5 +1,7 @@
 """Procente App: los acht soorten procentsommen op en toon de berekening."""
 
+import math
+
 MENU = """Welk type procentsom wil je oplossen; maak je keuze:
 [1] Hoeveel is x% van y?
 [2] Hoeveel % is x van y?
@@ -16,9 +18,12 @@ def vraag_getal(vraag):
     """Vraag net zo lang door tot de gebruiker een geldig getal invoert."""
     while True:
         try:
-            return float(input(vraag).replace(",", "."))
+            waarde = float(input(vraag).replace(",", "."))
+            if math.isfinite(waarde):
+                return waarde
         except ValueError:
-            print("Voer een geldig getal in.")
+            pass
+        print("Voer een geldig getal in.")
 
 
 def getal(waarde):
